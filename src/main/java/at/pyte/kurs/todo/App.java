@@ -1,20 +1,95 @@
 package at.pyte.kurs.todo;
 
 import javafx.application.Application;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 public class App extends Application {
 
+    private final ObservableList<String> aufgaben = FXCollections.observableArrayList();
+    private final Label statusZeile = new Label();
+
     @Override
     public void start(Stage stage) {
-        Label hallo = new Label("Hallo JavaFX"); // Label ist ein GUI-Element, das Text anzeigt
-        Scene scene = new Scene(new StackPane(hallo), 420, 360); // Scene ist ein Container für GUI-Elemente, der in
-                                                                 // einem Stage angezeigt wird
-        stage.setTitle("Aufgabenliste"); // Stage ist das Fenster, in dem die Scene angezeigt wird
-        stage.setScene(scene); // Scene wird dem Stage zugewiesen
-        stage.show(); // Stage wird angezeigt
+        // Oben: die Eingabezeile
+
+        TextField eingabe = new TextField();
+        eingabe.setPromptText("Neue Aufgabe eingeben ...");
+        HBox.setHgrow(eingabe, Priority.ALWAYS);
+        Button hinzufuegen = new Button("Hinzufügen");
+        hinzufuegen.getStyleClass().add("primary"); // CSS-Klasse für den Button
+        HBox eingabeZeile = new HBox(8, eingabe, hinzufuegen);
+
+        // Mitte: die Liste in der die gesamten Aufgaben angezeigt werden
+
+        ListView<String> liste = new ListView<>(aufgaben);
+        liste.setPlaceholder(new Label("Noch keine Aufgaben. Trag oben die erste ein."));
+
+        // Unten: Aktionen und Statusanzeige
+        Button entfernen = new Button("Ausgewählte entfernen");
+        entfernen.disableProperty().bind(liste.getSelectionModel().selectedItemProperty().isNull());
+        Button info = new Button("Info");
+        HBox buttonZeile = new HBox(8, entfernen, info);
+        BorderPane unten = new BorderPane();
+        unten.setLeft(buttonZeile);
+        unten.setRight(statusZeile);
+
+        BorderPane wurzel = new BorderPane();
+        wurzel.setPadding(new Insets(12));
+        wurzel.setTop(eingabeZeile);
+        wurzel.setCenter(liste);
+        wurzel.setBottom(unten);
+        BorderPane.setMargin(liste, new Insets(8, 0, 8, 0));
+
+        // Verhalten
+
+        hinzufuegen.setOnAction(e -> {
+
+            String text = eingabe.getText().trim();
+            if (text.isEmpty()) {
+                statusZeile.setText("Bitte zuerst Text eingeben.");
+                return;
+            }
+
+            aufgaben.add(text);
+            eingabe.clear();
+            eingabe.requestFocus();
+            aktualisiereStatus();
+        });
+        eingabe.setOnAction(e-> hinzufuegen.fire()); // Wenn Enter
+
+        entfernen.setOnAction(e -> {
+            String auswahl = liste.getSelectionModel().getSelectedItem();
+            if (auswahl != null) {
+                aufgaben.remove(auswahl);
+                aktualisiereStatus();
+            }
+        });
+        aktualisiereStatus();
+
+
+
+
+        // Mit der Wurzel alles zusammenfügen
+        Scene scene = new Scene(wurzel, 420, 360);
+
+        stage.setTitle("Aufgabenliste");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    private void aktualisiereStatus() {
+        statusZeile.setText(aufgaben.size() + " Aufgabe(n) offen");
     }
 }
