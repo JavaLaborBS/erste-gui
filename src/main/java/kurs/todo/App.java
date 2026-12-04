@@ -123,7 +123,7 @@ public class App extends Application {
         aktualisiereStatus();
 
         // Mit der Wurzel alles zusammenfügen
-        Scene scene = new Scene(wurzel, 420, 360);
+        Scene scene = new Scene(wurzel, 560, 360);
         scene.getStylesheets().add(App.class.getResource("style.css").toExternalForm());
         stage.setTitle("Aufgabenliste");
         stage.setScene(scene);
