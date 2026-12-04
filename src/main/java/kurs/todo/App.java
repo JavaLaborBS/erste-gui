@@ -1,4 +1,4 @@
-package at.pyte.kurs.todo;
+package kurs.todo;
 
 import javafx.application.Application;
 import javafx.collections.FXCollections;
@@ -83,7 +83,7 @@ public class App extends Application {
 
         // Mit der Wurzel alles zusammenfügen
         Scene scene = new Scene(wurzel, 420, 360);
-
+        scene.getStylesheets().add(App.class.getResource("style.css").toExternalForm());
         stage.setTitle("Aufgabenliste");
         stage.setScene(scene);
         stage.show();

@@ -1,4 +1,4 @@
-package at.pyte.kurs.todo;
+package kurs.todo;
 
 import javafx.application.Application;
 
