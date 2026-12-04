@@ -27,7 +27,6 @@ Ich habe `BorderPane` für die Hauptaufteilung und `HBox` für nebeneinanderlieg
 
 | Container oder Element | Ort im Fenster | Aufgabe |
 |---|---|---|
-|---|---|---|
 | `BorderPane` | Hauptfenster | Teilt das Fenster in Bereiche |
 | `HBox` | Oben und unten | Ordnet Eingabe und Buttons nebeneinander an |
 | `ListView` | Mitte | Zeigt die Aufgaben |
