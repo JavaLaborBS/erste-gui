@@ -5,7 +5,9 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
@@ -40,8 +42,9 @@ public class App extends Application {
         // Unten: Aktionen und Statusanzeige
         Button entfernen = new Button("Ausgewählte entfernen");
         entfernen.disableProperty().bind(liste.getSelectionModel().selectedItemProperty().isNull());
+        Button alleLoeschen = new Button("Alle löschen");
         Button info = new Button("Info");
-        HBox buttonZeile = new HBox(8, entfernen, info);
+        HBox buttonZeile = new HBox(8, entfernen, alleLoeschen, info);
         BorderPane unten = new BorderPane();
         unten.setLeft(buttonZeile);
         unten.setRight(statusZeile);
@@ -98,9 +101,26 @@ public class App extends Application {
 
         });
 
-        aktualisiereStatus();
+        alleLoeschen.setOnAction(e -> {
+            Alert bestaetigung = new Alert(Alert.AlertType.CONFIRMATION);
+            bestaetigung.initOwner(stage);
+            bestaetigung.setTitle("Alle Aufgaben löschen");
+            bestaetigung.setHeaderText("Wirklich alle Aufgaben löschen?");
+            bestaetigung.setContentText("Diese Aktion kann nicht rückgängig gemacht werden.");
+
+
+            // Zeigt dialog an und wartet, bis Schaltfläche ausgewählt wird.
+            // Wird das Dialogfenster geschlossen (ButtonType.CANCEL) wird das als Abbrechen behandelt
+            // Bei ButtonType.OK werden alle Aufgaben gelöscht.
+            if (bestaetigung.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK)
+                aufgaben.clear();
+
+            aktualisiereStatus();
+        });
 
         info.setOnAction(e -> InfoFenster.zeigen(stage));
+
+        aktualisiereStatus();
 
         // Mit der Wurzel alles zusammenfügen
         Scene scene = new Scene(wurzel, 420, 360);
