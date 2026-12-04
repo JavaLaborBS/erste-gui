@@ -17,7 +17,7 @@ Beschreibe jeden Schritt in Stichworten und füge je einen Screenshot ein.
 ### Schritt 1: Fenster anzeigen
 
 - Ich habe ein JavaFX-Fenster mit dem Titel „Aufgabenliste“ erstellt.
-- Eine Begrüßung wird im Fenster angezeigt.
+- Im Fenster wird die Begrüßung „Hallo JavaFX“ angezeigt.
 
 ![Schritt 1](docs/First_Window.png)
 
