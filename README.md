@@ -107,4 +107,4 @@ if (bestaetigung.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
 
 ## 6. Quellen und Hilfsmittel
 
-Verwendet: Aufgabenstellung und JavaFX-Unterrichtsmaterial.
+Verwendet: Aufgabenstellung und JavaFX-Unterrichtsmaterial. Thomas Milowiz für Bilder, da ich keine eigenen Screenshots machen konnte.
