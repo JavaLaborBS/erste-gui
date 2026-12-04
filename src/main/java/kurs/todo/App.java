@@ -85,6 +85,19 @@ public class App extends Application {
             }
         });
 
+        liste.setOnMouseClicked(e -> {
+            if (e.getClickCount() == 2) {
+                String aufgabe = liste.getSelectionModel().getSelectedItem();
+
+                if (aufgabe != null && !aufgabe.startsWith("✔ ")) {
+                    int index = liste.getSelectionModel().getSelectedIndex();
+                    aufgaben.set(index, "✔ " + aufgabe);
+                    statusZeile.setText("Aufgabe als erledigt markiert!");
+                }
+            }
+
+        });
+
         aktualisiereStatus();
 
         info.setOnAction(e -> InfoFenster.zeigen(stage));
