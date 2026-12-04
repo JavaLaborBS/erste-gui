@@ -78,7 +78,7 @@ public class App extends Application {
         });
         aktualisiereStatus();
 
-
+        info.setOnAction(e -> InfoFenster.zeigen(stage));
 
 
         // Mit der Wurzel alles zusammenfügen
