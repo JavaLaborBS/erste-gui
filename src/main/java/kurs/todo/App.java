@@ -9,6 +9,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -67,7 +68,7 @@ public class App extends Application {
             eingabe.requestFocus();
             aktualisiereStatus();
         });
-        eingabe.setOnAction(e-> hinzufuegen.fire()); // Wenn Enter
+        eingabe.setOnAction(e -> hinzufuegen.fire()); // Wenn Enter
 
         entfernen.setOnAction(e -> {
             String auswahl = liste.getSelectionModel().getSelectedItem();
@@ -76,10 +77,17 @@ public class App extends Application {
                 aktualisiereStatus();
             }
         });
+
+        // Wenn entf gedrück -> fire entfernen
+        liste.setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.DELETE) {
+                entfernen.fire();
+            }
+        });
+
         aktualisiereStatus();
 
         info.setOnAction(e -> InfoFenster.zeigen(stage));
-
 
         // Mit der Wurzel alles zusammenfügen
         Scene scene = new Scene(wurzel, 420, 360);
