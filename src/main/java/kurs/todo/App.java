@@ -1,6 +1,7 @@
 package kurs.todo;
 
 import javafx.application.Application;
+import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
@@ -43,7 +44,7 @@ public class App extends Application {
         Button entfernen = new Button("Ausgewählte entfernen");
         entfernen.disableProperty().bind(liste.getSelectionModel().selectedItemProperty().isNull());
         Button alleLoeschen = new Button("Alle löschen");
-        alleLoeschen.disableProperty().bind(liste.getSelectionModel().selectedItemProperty().isNull());
+        alleLoeschen.disableProperty().bind(Bindings.isEmpty(aufgaben));
         Button info = new Button("Info");
         HBox buttonZeile = new HBox(8, entfernen, alleLoeschen, info);
         BorderPane unten = new BorderPane();
