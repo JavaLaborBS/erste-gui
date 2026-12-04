@@ -43,6 +43,7 @@ public class App extends Application {
         Button entfernen = new Button("Ausgewählte entfernen");
         entfernen.disableProperty().bind(liste.getSelectionModel().selectedItemProperty().isNull());
         Button alleLoeschen = new Button("Alle löschen");
+        alleLoeschen.disableProperty().bind(liste.getSelectionModel().selectedItemProperty().isNull());
         Button info = new Button("Info");
         HBox buttonZeile = new HBox(8, entfernen, alleLoeschen, info);
         BorderPane unten = new BorderPane();
@@ -108,9 +109,9 @@ public class App extends Application {
             bestaetigung.setHeaderText("Wirklich alle Aufgaben löschen?");
             bestaetigung.setContentText("Diese Aktion kann nicht rückgängig gemacht werden.");
 
-
             // Zeigt dialog an und wartet, bis Schaltfläche ausgewählt wird.
-            // Wird das Dialogfenster geschlossen (ButtonType.CANCEL) wird das als Abbrechen behandelt
+            // Wird das Dialogfenster geschlossen (ButtonType.CANCEL) wird das als Abbrechen
+            // behandelt
             // Bei ButtonType.OK werden alle Aufgaben gelöscht.
             if (bestaetigung.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK)
                 aufgaben.clear();
